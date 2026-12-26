@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Список покупок</title>
+<body style="font-family:sans-serif;background:#f5f1e8;color:#222;padding:20px">
+<h2>🛒 Список покупок</h2>
+<ul id="list"></ul>
+<a id="open" style="display:inline-block;background:#2e8b57;color:#fff;padding:14px 20px;border-radius:8px;text-decoration:none">Відкрити в додатку</a>
+<script>
+var d = location.hash.slice(3); // після "#d="
+try {
+  JSON.parse(decodeURIComponent(d)).forEach(function (x) {
+    var li = document.createElement("li");
+    li.textContent = x[0] + " — " + x[1] + " шт." + (x[3] ? " ✅" : "");
+    document.getElementById("list").appendChild(li);
+  });
+  document.getElementById("open").href =
+    "intent://add?d=" + d + "#Intent;scheme=shoplist;package=ua.shop.list;end";
+} catch (e) {
+  document.getElementById("list").textContent = "Посилання пошкоджене або неповне.";
+  document.getElementById("open").style.display = "none";
+}
+</script>
+</body></html>
